@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<a type="button" class="btn btn-primary" href="/">voltar</a> <br>
+<a type="button" class="btn btn-primary" href="/produto/listar">Ver produtos</a>
+<form method="POST" th:action="@{/produto/categorias/salvar}" th:object="${categoria}">
+    <input type="hidden" th:field="*{id}">
+    
+    <label>Nome da categoria:</label>
+    <input type="text" name="nome" th:field="*{nome}"><br>
+    
+    <input type="submit" value="Cadastrar">
+</form>
+
+<p th:text="${alerta_form_categoria}" style="color: red;"></p>
+
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Editar</th>
+        <th>Excluir</th>
+    </tr>
+    <tr th:each="categoria : ${categorias}">
+        <td th:text="${categoria.id}"></td>
+        <td th:text="${categoria.nome}"></td>
+        <td><a type="button" th:href="@{/produto/categorias/editar/{id}(id=${categoria.id})}">Editar</a></td>
+        <td><a type="button" th:href="@{/produto/categorias/deletar/{id}(id=${categoria.id})}">Excluir</a></td>
+    </tr>
+</table>
+
+</body>
+</html>
